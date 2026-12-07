@@ -6,6 +6,7 @@ import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react';
 
 import Layout from '@components/layout';
 import CardPhoto from '@components/card-photo';
+import CardVideo from '@components/card-video';
 import CardArticle from '@components/card-article';
 
 import Photo1Image from '@media/media/photo-1.webp';
@@ -121,6 +122,9 @@ export default function Media({ location }) {
           <TabList className='mx-auto flex w-fit rounded-lg bg-white'>
             <Tab className='px-6 py-4 text-sm outline-none data-[selected]:rounded-lg data-[selected]:bg-secondary data-[selected]:text-white md:text-base'>
               {t('tabItem1')}
+            </Tab>
+            <Tab className='px-6 py-4 text-sm outline-none data-[selected]:rounded-lg data-[selected]:bg-secondary data-[selected]:text-white md:text-base'>
+              {t('tabItem2')}
             </Tab>
             <Tab className='px-6 py-4 text-sm outline-none data-[selected]:rounded-lg data-[selected]:bg-secondary data-[selected]:text-white md:text-base'>
               {t('tabItem3')}
@@ -356,6 +360,63 @@ export default function Media({ location }) {
                 </motion.div>
               </div>
 
+            </TabPanel>
+
+            <TabPanel className='flex flex-col gap-16'>
+              <div className='grid gap-4 self-center'>
+                <p className='text-center text-gray'>{t('tab2Subtitle')}</p>
+                <h2 className='text-center text-4xl text-secondary'>{t('tab2Title')}</h2>
+              </div>
+
+              {/* === 2026 === */}
+              <div className='grid gap-10'>
+                <h3 className='text-center text-3xl text-secondary'>{t('tab2Category0')}</h3>
+
+                <motion.div
+                  initial='hidden'
+                  animate='visible'
+                  variants={container}
+                  className='grid gap-6 md:grid-cols-2'
+                >
+                  <motion.div variants={items}>
+                    <CardVideo
+                      date={t('video_2026_11_24_Date')}
+                      subtitle={t('video_2026_11_24_Subtitle')}
+                      title={t('video_2026_11_24_Title')}
+                      src='https://www.youtube.com/embed/teTUUxlPj_o'
+                    ></CardVideo>
+                  </motion.div>
+                  <motion.div variants={items}>
+                    <CardVideo
+                      date={t('video_2026_03_04_Date')}
+                      subtitle={t('video_2026_03_04_Subtitle')}
+                      title={t('video_2026_03_04_Title')}
+                      src='https://www.youtube.com/embed/VsW0cPeVbfE'
+                    ></CardVideo>
+                  </motion.div>
+                </motion.div>
+              </div>
+
+              {/* === 2025 === */}
+              <div className='grid gap-10'>
+                <h3 className='text-center text-3xl text-secondary'>{t('tab2Category1')}</h3>
+
+                <motion.div
+                  initial='hidden'
+                  animate='visible'
+                  variants={container}
+                  className='grid gap-6 md:grid-cols-2'
+                >
+                  <motion.div variants={items}>
+                    <CardVideo
+                      date={t('video_2025_11_04_Date')}
+                      subtitle={t('video_2025_11_04_Subtitle')}
+                      title={t('video_2025_11_04_Title')}
+                      src='https://www.youtube.com/embed/U6ag1BiI7Mo'
+                    ></CardVideo>
+                  </motion.div>
+                </motion.div>
+              </div>
             </TabPanel>
 
             <TabPanel className='flex flex-col gap-16'>

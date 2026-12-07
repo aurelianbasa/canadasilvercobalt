@@ -217,6 +217,9 @@ export default function Header() {
                             {t('header.photoGallery')}
                           </Link>
                           <Link className='py-1 hover:text-primary' to='/media?tab=1'>
+                            {t('header.videos')}
+                          </Link>
+                          <Link className='py-1 hover:text-primary' to='/media?tab=2'>
                             {t('header.featuredArticles')}
                           </Link>
                         </PopoverPanel>
@@ -392,6 +395,9 @@ export default function Header() {
                   {t('header.photoGallery')}
                 </Link>
                 <Link className='py-2 pl-6 hover:text-primary' to='/media?tab=1'>
+                  {t('header.videos')}
+                </Link>
+                <Link className='py-2 pl-6 hover:text-primary' to='/media?tab=2'>
                   {t('header.featuredArticles')}
                 </Link>
 

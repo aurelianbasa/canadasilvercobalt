@@ -1,8 +1,10 @@
 import * as React from 'react';
 import { graphql } from 'gatsby';
-import { motion } from 'framer-motion';
+import { Dialog, DialogPanel } from '@headlessui/react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Trans, useTranslation } from 'gatsby-plugin-react-i18next';
 import {
+  RiPlayFill,
   RiArrowRightLine,
   RiShieldStarLine,
   RiRadarLine,
@@ -34,6 +36,7 @@ export default function Home({ data }) {
   const { t } = useTranslation();
 
   const posts = data.allPosts.nodes;
+  const [isOpenHeroPopup, setIsOpenHeroPopup] = React.useState(false);
 
 return (
     <Layout>
@@ -52,6 +55,14 @@ return (
             <Trans parent='h1' i18nKey='heroTitle' className='text-6xl text-white'></Trans>
 
             <p className='text-lg text-white'>{t('heroDescription')}</p>
+
+            <button
+              className='my-6 flex w-full items-center justify-center gap-2 rounded-lg bg-white px-6 py-4 hover:shadow-button md:w-fit'
+              onClick={() => setIsOpenHeroPopup(true)}
+            >
+              {t('heroButton')}
+              <RiPlayFill className='size-4' />
+            </button>
 
             <LiquidGlassBanner />
           </motion.div>
@@ -407,6 +418,39 @@ return (
         </Button>
       </div>
 
+
+      <AnimatePresence>
+        {isOpenHeroPopup && (
+          <Dialog static open={isOpenHeroPopup} onClose={() => setIsOpenHeroPopup(false)} className='relative z-50'>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className='fixed inset-0 bg-black/60'
+            />
+            <div className='fixed inset-0 flex w-screen items-center justify-center p-4'>
+              <DialogPanel
+                as={motion.div}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                className='size-11/12 overflow-hidden rounded-lg'
+              >
+                <iframe
+                  width='100%'
+                  height='100%'
+                  src='https://www.youtube.com/embed/teTUUxlPj_o?autoplay=1&modestbranding=1&showinfo=0&rel=0'
+                  title='YouTube video player'
+                  frameBorder='0'
+                  allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+                  referrerPolicy='strict-origin-when-cross-origin'
+                  allowFullScreen
+                ></iframe>
+              </DialogPanel>
+            </div>
+          </Dialog>
+        )}
+      </AnimatePresence>
     </Layout>
   );
 }
